@@ -1,0 +1,8 @@
+  [fedavg] round  1  acc=0.7234  macroF1=0.6668  comm=0.71 MB
+  [fedavg] round  5  acc=0.7956  macroF1=0.7538  comm=3.55 MB
+  [fedavg] round 10  acc=0.8114  macroF1=0.7759  comm=7.10 MB
+  [fedavg] round 15  acc=0.8107  macroF1=0.7746  comm=10.66 MB
+  [fedavg] round 20  acc=0.8092  macroF1=0.7733  comm=14.21 MB
+  [fedavg] round 25  acc=0.8100  macroF1=0.7747  comm=17.76 MB
+  [fedavg] round 30  acc=0.8086  macroF1=0.7725  comm=21.31 MB
+final: {'accuracy': 0.8085814606741573, 'macro_f1': 0.7725265822799708, 'false_alarm_rate': 0.004583333333333333, 'detection_rate': 0.99990625, 'round': 30, 'comm_mb': 21.31272, 'time_s': 635.9442466998007}

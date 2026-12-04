@@ -1,0 +1,492 @@
+{
+  "profile_ms": {
+    "ids_fp32": 0.019999919459223747,
+    "ids_int8": 0.16589998267591,
+    "ae_fp32": 0.0295999925583601,
+    "ae_int8": 0.16089994460344315,
+    "cnn_128": 3.754250006750226,
+    "cnn_64": 1.0173000628128648
+  },
+  "sweep": [
+    {
+      "cpu_utilization": 0.5033445074514604,
+      "ids": {
+        "requests": 139208,
+        "deadline_miss_rate": 0.1159847135222114,
+        "p95_latency_ms": 7.586791840259046,
+        "delivered_quality": 0.6819212895772203
+      },
+      "anomaly": {
+        "requests": 35104,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 7.602944736279093,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 7057,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 11.601820235453486,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.8409606447886101,
+      "load": 0.5,
+      "policy": "FIFO"
+    },
+    {
+      "cpu_utilization": 0.502499991120822,
+      "ids": {
+        "requests": 139208,
+        "deadline_miss_rate": 0.00659444859490832,
+        "p95_latency_ms": 3.672664504412023,
+        "delivered_quality": 0.7663039373294259
+      },
+      "anomaly": {
+        "requests": 35104,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 3.8897831350585412,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 7057,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 11.804020227037107,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.883151968664713,
+      "load": 0.5,
+      "policy": "Static priority"
+    },
+    {
+      "cpu_utilization": 0.502499991120822,
+      "ids": {
+        "requests": 139208,
+        "deadline_miss_rate": 0.00659444859490832,
+        "p95_latency_ms": 3.672664504412023,
+        "delivered_quality": 0.7663039373294259
+      },
+      "anomaly": {
+        "requests": 35104,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 3.8897831350585412,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 7057,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 11.804020227037107,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.883151968664713,
+      "load": 0.5,
+      "policy": "EDF"
+    },
+    {
+      "cpu_utilization": 0.5003393544231671,
+      "ids": {
+        "requests": 139208,
+        "deadline_miss_rate": 0.006551347623699799,
+        "p95_latency_ms": 3.669681606656195,
+        "delivered_quality": 0.7663371850235756
+      },
+      "anomaly": {
+        "requests": 35104,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 3.8917379666222556,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 7057,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 11.251081760761735,
+        "delivered_quality": 0.9992348023239337
+      },
+      "utility": 0.8830410595657768,
+      "load": 0.5,
+      "policy": "EDF + adaptive model selection"
+    },
+    {
+      "cpu_utilization": 0.697240460421017,
+      "ids": {
+        "requests": 195435,
+        "deadline_miss_rate": 0.30613247371248753,
+        "p95_latency_ms": 14.84254007383624,
+        "delivered_quality": 0.5352430501592065
+      },
+      "anomaly": {
+        "requests": 48882,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 14.716471186989466,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 9752,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 18.60099239052851,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.7676215250796034,
+      "load": 0.7,
+      "policy": "FIFO"
+    },
+    {
+      "cpu_utilization": 0.6964697636923698,
+      "ids": {
+        "requests": 195435,
+        "deadline_miss_rate": 0.010110778519712427,
+        "p95_latency_ms": 3.962142300924457,
+        "delivered_quality": 0.7635914726542331
+      },
+      "anomaly": {
+        "requests": 48882,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.257539729536075,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 9752,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 20.16813129409874,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.8817957363271166,
+      "load": 0.7,
+      "policy": "Static priority"
+    },
+    {
+      "cpu_utilization": 0.6964697636923698,
+      "ids": {
+        "requests": 195435,
+        "deadline_miss_rate": 0.010110778519712427,
+        "p95_latency_ms": 3.962142300924457,
+        "delivered_quality": 0.7635914726542331
+      },
+      "anomaly": {
+        "requests": 48882,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.257539729536075,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 9752,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 20.16813129409874,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.8817957363271166,
+      "load": 0.7,
+      "policy": "EDF"
+    },
+    {
+      "cpu_utilization": 0.6790275635392531,
+      "ids": {
+        "requests": 195435,
+        "deadline_miss_rate": 0.00966050093381432,
+        "p95_latency_ms": 3.934536529232717,
+        "delivered_quality": 0.763938812656991
+      },
+      "anomaly": {
+        "requests": 48882,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.215385546537799,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 9752,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 13.673212698468705,
+        "delivered_quality": 0.9958572600492207
+      },
+      "utility": 0.8812789496700323,
+      "load": 0.7,
+      "policy": "EDF + adaptive model selection"
+    },
+    {
+      "cpu_utilization": 0.8921609099319711,
+      "ids": {
+        "requests": 251431,
+        "deadline_miss_rate": 0.6743838269743985,
+        "p95_latency_ms": 59.3644234302904,
+        "delivered_quality": 0.25117733144809873
+      },
+      "anomaly": {
+        "requests": 62951,
+        "deadline_miss_rate": 0.0675128274372131,
+        "p95_latency_ms": 58.871087910873825,
+        "delivered_quality": 0.9324871725627869
+      },
+      "inspection": {
+        "requests": 12443,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 63.99676184012981,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.603084389911645,
+      "load": 0.9,
+      "policy": "FIFO"
+    },
+    {
+      "cpu_utilization": 0.8930211017419323,
+      "ids": {
+        "requests": 251431,
+        "deadline_miss_rate": 0.013375438987237032,
+        "p95_latency_ms": 4.177093247468292,
+        "delivered_quality": 0.761073143491718
+      },
+      "anomaly": {
+        "requests": 62951,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.587291345020731,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 12443,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 65.3261423772209,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.880536571745859,
+      "load": 0.9,
+      "policy": "Static priority"
+    },
+    {
+      "cpu_utilization": 0.8930211017419323,
+      "ids": {
+        "requests": 251431,
+        "deadline_miss_rate": 0.013375438987237032,
+        "p95_latency_ms": 4.177093247468292,
+        "delivered_quality": 0.761073143491718
+      },
+      "anomaly": {
+        "requests": 62951,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.587291345020731,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 12443,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 65.3261423772209,
+        "delivered_quality": 1.0
+      },
+      "utility": 0.880536571745859,
+      "load": 0.9,
+      "policy": "EDF"
+    },
+    {
+      "cpu_utilization": 0.8290151008066924,
+      "ids": {
+        "requests": 251431,
+        "deadline_miss_rate": 0.011422616940631847,
+        "p95_latency_ms": 4.083072619534505,
+        "delivered_quality": 0.7625795325199458
+      },
+      "anomaly": {
+        "requests": 62951,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.499317690169846,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 12443,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 15.118316506285918,
+        "delivered_quality": 0.9885558145141846
+      },
+      "utility": 0.879382402012337,
+      "load": 0.9,
+      "policy": "EDF + adaptive model selection"
+    },
+    {
+      "cpu_utilization": 0.9992303474323803,
+      "ids": {
+        "requests": 307430,
+        "deadline_miss_rate": 0.9972579123702957,
+        "p95_latency_ms": 6239.1960548182215,
+        "delivered_quality": 0.0021152212650439243
+      },
+      "anomaly": {
+        "requests": 76612,
+        "deadline_miss_rate": 0.9810604082911293,
+        "p95_latency_ms": 6236.159484411098,
+        "delivered_quality": 0.018939591708870673
+      },
+      "inspection": {
+        "requests": 15437,
+        "deadline_miss_rate": 0.970460581719246,
+        "p95_latency_ms": 6226.5411505159045,
+        "delivered_quality": 0.029539418280754032
+      },
+      "utility": 0.012294044248937859,
+      "load": 1.1,
+      "policy": "FIFO"
+    },
+    {
+      "cpu_utilization": 0.9995345454082937,
+      "ids": {
+        "requests": 307430,
+        "deadline_miss_rate": 0.014656995088312752,
+        "p95_latency_ms": 4.243893703810226,
+        "delivered_quality": 0.7600845628614066
+      },
+      "anomaly": {
+        "requests": 76612,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.773215566263388,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 15437,
+        "deadline_miss_rate": 0.974347347282503,
+        "p95_latency_ms": 6594.91297423602,
+        "delivered_quality": 0.025652652717496924
+      },
+      "utility": 0.7176510568836195,
+      "load": 1.1,
+      "policy": "Static priority"
+    },
+    {
+      "cpu_utilization": 0.9995340486409816,
+      "ids": {
+        "requests": 307430,
+        "deadline_miss_rate": 0.9707022736883193,
+        "p95_latency_ms": 6014.732004308042,
+        "delivered_quality": 0.022599997549526248
+      },
+      "anomaly": {
+        "requests": 76612,
+        "deadline_miss_rate": 0.9713491359056022,
+        "p95_latency_ms": 6059.428460613164,
+        "delivered_quality": 0.028650864094397745
+      },
+      "inspection": {
+        "requests": 15437,
+        "deadline_miss_rate": 0.9745416855606659,
+        "p95_latency_ms": 6210.092006599674,
+        "delivered_quality": 0.02545831443933407
+      },
+      "utility": 0.025093339212784723,
+      "load": 1.1,
+      "policy": "EDF"
+    },
+    {
+      "cpu_utilization": 0.9290290888296964,
+      "ids": {
+        "requests": 307430,
+        "deadline_miss_rate": 0.012933025404157084,
+        "p95_latency_ms": 4.136909951190807,
+        "delivered_quality": 0.7614144172747794
+      },
+      "anomaly": {
+        "requests": 76612,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.641227294594681,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 15437,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 15.691080296807192,
+        "delivered_quality": 0.9746582885275638
+      },
+      "utility": 0.8764835900586503,
+      "load": 1.1,
+      "policy": "EDF + adaptive model selection"
+    },
+    {
+      "cpu_utilization": 0.999915411050808,
+      "ids": {
+        "requests": 363262,
+        "deadline_miss_rate": 0.9996448844084985,
+        "p95_latency_ms": 17249.087977646977,
+        "delivered_quality": 0.000273932912484462
+      },
+      "anomaly": {
+        "requests": 90972,
+        "deadline_miss_rate": 0.9973508332234094,
+        "p95_latency_ms": 17280.503930772906,
+        "delivered_quality": 0.0026491667765905992
+      },
+      "inspection": {
+        "requests": 18211,
+        "deadline_miss_rate": 0.9892372741749492,
+        "p95_latency_ms": 17289.437453677845,
+        "delivered_quality": 0.010762725825050794
+      },
+      "utility": 0.002813809685947563,
+      "load": 1.3,
+      "policy": "FIFO"
+    },
+    {
+      "cpu_utilization": 0.9999154583076135,
+      "ids": {
+        "requests": 363262,
+        "deadline_miss_rate": 0.014529458077090385,
+        "p95_latency_ms": 4.24424524268361,
+        "delivered_quality": 0.7601829437429275
+      },
+      "anomaly": {
+        "requests": 90972,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.873612849667552,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 18211,
+        "deadline_miss_rate": 0.9918730437647576,
+        "p95_latency_ms": 17759.755583415284,
+        "delivered_quality": 0.008126956235242436
+      },
+      "utility": 0.7147792979106709,
+      "load": 1.3,
+      "policy": "Static priority"
+    },
+    {
+      "cpu_utilization": 0.9999153811539297,
+      "ids": {
+        "requests": 363262,
+        "deadline_miss_rate": 0.9889143373102609,
+        "p95_latency_ms": 16979.551933629857,
+        "delivered_quality": 0.008551378593604095
+      },
+      "anomaly": {
+        "requests": 90972,
+        "deadline_miss_rate": 0.9898869981972475,
+        "p95_latency_ms": 17040.182390360904,
+        "delivered_quality": 0.010113001802752495
+      },
+      "inspection": {
+        "requests": 18211,
+        "deadline_miss_rate": 0.9919279556312119,
+        "p95_latency_ms": 17244.760394017125,
+        "delivered_quality": 0.008072044368788094
+      },
+      "utility": 0.008992030625850895,
+      "load": 1.3,
+      "policy": "EDF"
+    },
+    {
+      "cpu_utilization": 0.9767192678217325,
+      "ids": {
+        "requests": 363262,
+        "deadline_miss_rate": 0.012519889225958147,
+        "p95_latency_ms": 4.111312325611653,
+        "delivered_quality": 0.7617331067360565
+      },
+      "anomaly": {
+        "requests": 90972,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 4.732801230924087,
+        "delivered_quality": 1.0
+      },
+      "inspection": {
+        "requests": 18211,
+        "deadline_miss_rate": 0.0,
+        "p95_latency_ms": 16.04056362044389,
+        "delivered_quality": 0.9604085442864203
+      },
+      "utility": 0.874267977415765,
+      "load": 1.3,
+      "policy": "EDF + adaptive model selection"
+    }
+  ]
+}

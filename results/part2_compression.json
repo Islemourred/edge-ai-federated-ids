@@ -1,0 +1,105 @@
+{
+  "params": 9867,
+  "fp32_bytes": 42197,
+  "rows": [
+    {
+      "variant": "fp32 (baseline)",
+      "accuracy": 0.8091713483146067,
+      "macro_f1": 0.771390834534346,
+      "false_alarm_rate": 0.0022222222222222222,
+      "detection_rate": 0.999828125,
+      "size_kb": 41.2080078125,
+      "median_ms": 0.029499875381588936,
+      "p95_ms": 0.03269989974796772,
+      "sparsity": null
+    },
+    {
+      "variant": "int8 dynamic quantization",
+      "accuracy": 0.7953370786516853,
+      "macro_f1": 0.7618772223632788,
+      "false_alarm_rate": 0.002638888888888889,
+      "detection_rate": 0.99978125,
+      "size_kb": 14.5615234375,
+      "median_ms": 0.1776998396962881,
+      "p95_ms": 0.21550989476963878,
+      "sparsity": null
+    },
+    {
+      "variant": "pruned 50% (no fine-tune)",
+      "accuracy": 0.789564606741573,
+      "macro_f1": 0.7456944915295908,
+      "false_alarm_rate": 0.006527777777777778,
+      "detection_rate": 0.9998125,
+      "size_kb": 38.9609375,
+      "median_ms": 0.02369983121752739,
+      "p95_ms": 0.025299855042248964,
+      "sparsity": null
+    },
+    {
+      "variant": "pruned 70% (no fine-tune)",
+      "accuracy": 0.7270505617977528,
+      "macro_f1": 0.6838669997122975,
+      "false_alarm_rate": 0.02125,
+      "detection_rate": 0.99984375,
+      "size_kb": 23.7109375,
+      "median_ms": 0.023799948394298553,
+      "p95_ms": 0.025300076231360435,
+      "sparsity": null
+    },
+    {
+      "variant": "pruned 90% (no fine-tune)",
+      "accuracy": 0.2757865168539326,
+      "macro_f1": 0.19837049961948247,
+      "false_alarm_rate": 0.9994444444444445,
+      "detection_rate": 0.9999375,
+      "size_kb": 8.4609375,
+      "median_ms": 0.023999949917197227,
+      "p95_ms": 0.02551006618887185,
+      "sparsity": null
+    },
+    {
+      "variant": "pruned 90% + 5 FL fine-tune rounds",
+      "accuracy": 0.610688202247191,
+      "macro_f1": 0.5685446564095525,
+      "false_alarm_rate": 0.05138888888888889,
+      "detection_rate": 0.99921875,
+      "size_kb": 8.4609375,
+      "median_ms": 0.023799948394298553,
+      "p95_ms": 0.024900073185563087,
+      "sparsity": null
+    },
+    {
+      "variant": "pruned 90% + fine-tune + int8",
+      "accuracy": 0.6464747191011236,
+      "macro_f1": 0.6289729793051949,
+      "false_alarm_rate": 0.050972222222222224,
+      "detection_rate": 0.999203125,
+      "size_kb": 14.5615234375,
+      "median_ms": 0.1696001272648573,
+      "p95_ms": 0.2639650367200374,
+      "sparsity": null
+    },
+    {
+      "variant": "fp32 ONNX Runtime",
+      "accuracy": 0.8091713483146067,
+      "macro_f1": 0.771390834534346,
+      "false_alarm_rate": 0.0022222222222222222,
+      "detection_rate": 0.999828125,
+      "size_kb": 39.3212890625,
+      "median_ms": 0.008400063961744308,
+      "p95_ms": 0.012205087114125485,
+      "sparsity": null
+    },
+    {
+      "variant": "int8 ONNX Runtime",
+      "accuracy": 0.8011516853932584,
+      "macro_f1": 0.7649625156133727,
+      "false_alarm_rate": 0.0018055555555555555,
+      "detection_rate": 0.999796875,
+      "size_kb": 13.7890625,
+      "median_ms": 0.010899966582655907,
+      "p95_ms": 0.013499986380338669,
+      "sparsity": null
+    }
+  ]
+}

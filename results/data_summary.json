@@ -1,0 +1,49 @@
+{
+  "devices": [
+    "Danmini_Doorbell",
+    "Ecobee_Thermostat",
+    "Ennio_Doorbell",
+    "Philips_B120N10_Baby_Monitor",
+    "Provision_PT_737E_Security_Camera",
+    "Provision_PT_838_Security_Camera",
+    "Samsung_SNH_1011_N_Webcam",
+    "SimpleHome_XCS7_1002_WHT_Security_Camera",
+    "SimpleHome_XCS7_1003_WHT_Security_Camera"
+  ],
+  "classes": [
+    "benign",
+    "gafgyt_combo",
+    "gafgyt_junk",
+    "gafgyt_scan",
+    "gafgyt_tcp",
+    "gafgyt_udp",
+    "mirai_ack",
+    "mirai_scan",
+    "mirai_syn",
+    "mirai_udp",
+    "mirai_udpplain"
+  ],
+  "train_rows_per_client": [
+    35200,
+    35200,
+    19200,
+    35200,
+    35200,
+    35200,
+    19200,
+    35200,
+    35200
+  ],
+  "classes_per_client": [
+    11,
+    11,
+    6,
+    11,
+    11,
+    11,
+    6,
+    11,
+    11
+  ],
+  "test_rows": 71200
+}
