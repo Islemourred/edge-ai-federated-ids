@@ -120,11 +120,17 @@ What I learned:
 ## Real distributed version with Flower
 
 `src/flower_app.py` runs the same training as a real distributed system: one
-[Flower](https://flower.ai) server and 9 client processes that talk over the network.
+[Flower](https://flower.ai) server and 9 clients that talk over gRPC. Each client loads only
+its own device's data. With 3 rounds on a laptop, the run takes about 40 seconds and reaches a
+macro F1 of 0.728, close to the simulation at the same round.
 
 ```bash
-python -m src.flower_app demo --rounds 5
+python -m src.flower_app demo --rounds 3
 ```
+
+The demo runs the 9 clients as threads in one process, because each PyTorch process needs about
+0.6 GB of memory. To run one process per device (for example on several machines), start
+`python -m src.flower_app server` and then `python -m src.flower_app client --cid 0` up to `--cid 8`.
 
 ## How to run it
 
