@@ -1,0 +1,63 @@
+ clean_mean
+  [fedavg] round  1  acc=0.6356  macroF1=0.5626  comm=0.71 MB
+  [fedavg] round  5  acc=0.7860  macroF1=0.7463  comm=3.55 MB
+  [fedavg] round 10  acc=0.7954  macroF1=0.7552  comm=7.10 MB
+  [fedavg] round 15  acc=0.7996  macroF1=0.7606  comm=10.66 MB
+  [fedavg] round 20  acc=0.8004  macroF1=0.7609  comm=14.21 MB
+  [fedavg] round 25  acc=0.8038  macroF1=0.7637  comm=17.76 MB
+  [fedavg] round 30  acc=0.8122  macroF1=0.7758  comm=21.31 MB
+   final macroF1=0.7758 detection=0.9998 false_alarms=0.0028 comm=21.3 MB
+ select_5_of_9
+  [fedavg] round  1  acc=0.6261  macroF1=0.5360  comm=0.39 MB
+  [fedavg] round  5  acc=0.7877  macroF1=0.7483  comm=1.97 MB
+  [fedavg] round 10  acc=0.7955  macroF1=0.7558  comm=3.95 MB
+  [fedavg] round 15  acc=0.7971  macroF1=0.7550  comm=5.92 MB
+  [fedavg] round 20  acc=0.7982  macroF1=0.7566  comm=7.89 MB
+  [fedavg] round 25  acc=0.8046  macroF1=0.7662  comm=9.87 MB
+  [fedavg] round 30  acc=0.8091  macroF1=0.7711  comm=11.84 MB
+   final macroF1=0.7711 detection=0.9998 false_alarms=0.0029 comm=11.8 MB
+ clean_median
+  [fedavg] round  1  acc=0.7098  macroF1=0.6791  comm=0.71 MB
+  [fedavg] round  5  acc=0.7874  macroF1=0.7531  comm=3.55 MB
+  [fedavg] round 10  acc=0.7966  macroF1=0.7629  comm=7.10 MB
+  [fedavg] round 15  acc=0.8020  macroF1=0.7666  comm=10.66 MB
+  [fedavg] round 20  acc=0.8056  macroF1=0.7698  comm=14.21 MB
+  [fedavg] round 25  acc=0.8120  macroF1=0.7773  comm=17.76 MB
+  [fedavg] round 30  acc=0.8200  macroF1=0.7870  comm=21.31 MB
+   final macroF1=0.7870 detection=0.9998 false_alarms=0.0021 comm=21.3 MB
+ labelflip_mean
+  [fedavg] round  1  acc=0.3046  macroF1=0.1528  comm=0.71 MB
+  [fedavg] round  5  acc=0.7641  macroF1=0.7264  comm=3.55 MB
+  [fedavg] round 10  acc=0.7787  macroF1=0.7461  comm=7.10 MB
+  [fedavg] round 15  acc=0.7805  macroF1=0.7459  comm=10.66 MB
+  [fedavg] round 20  acc=0.7848  macroF1=0.7508  comm=14.21 MB
+  [fedavg] round 25  acc=0.7900  macroF1=0.7573  comm=17.76 MB
+  [fedavg] round 30  acc=0.7951  macroF1=0.7623  comm=21.31 MB
+   final macroF1=0.7623 detection=0.9987 false_alarms=0.0008 comm=21.3 MB
+ labelflip_median
+  [fedavg] round  1  acc=0.6548  macroF1=0.5829  comm=0.71 MB
+  [fedavg] round  5  acc=0.7809  macroF1=0.7450  comm=3.55 MB
+  [fedavg] round 10  acc=0.7914  macroF1=0.7558  comm=7.10 MB
+  [fedavg] round 15  acc=0.7921  macroF1=0.7563  comm=10.66 MB
+  [fedavg] round 20  acc=0.8006  macroF1=0.7633  comm=14.21 MB
+  [fedavg] round 25  acc=0.7992  macroF1=0.7591  comm=17.76 MB
+  [fedavg] round 30  acc=0.8043  macroF1=0.7652  comm=21.31 MB
+   final macroF1=0.7652 detection=0.9998 false_alarms=0.0014 comm=21.3 MB
+ signflip_mean
+  [fedavg] round  1  acc=0.1322  macroF1=0.0834  comm=0.71 MB
+  [fedavg] round  5  acc=0.3017  macroF1=0.1534  comm=3.55 MB
+  [fedavg] round 10  acc=0.2786  macroF1=0.1469  comm=7.10 MB
+  [fedavg] round 15  acc=0.2674  macroF1=0.1384  comm=10.66 MB
+  [fedavg] round 20  acc=0.2253  macroF1=0.1064  comm=14.21 MB
+  [fedavg] round 25  acc=0.2322  macroF1=0.1112  comm=17.76 MB
+  [fedavg] round 30  acc=0.2356  macroF1=0.1220  comm=21.31 MB
+   final macroF1=0.1220 detection=0.9826 false_alarms=0.8942 comm=21.3 MB
+ signflip_median
+  [fedavg] round  1  acc=0.6533  macroF1=0.5639  comm=0.71 MB
+  [fedavg] round  5  acc=0.7866  macroF1=0.7471  comm=3.55 MB
+  [fedavg] round 10  acc=0.7940  macroF1=0.7517  comm=7.10 MB
+  [fedavg] round 15  acc=0.7970  macroF1=0.7536  comm=10.66 MB
+  [fedavg] round 20  acc=0.7978  macroF1=0.7549  comm=14.21 MB
+  [fedavg] round 25  acc=0.7966  macroF1=0.7526  comm=17.76 MB
+  [fedavg] round 30  acc=0.8010  macroF1=0.7583  comm=21.31 MB
+   final macroF1=0.7583 detection=0.9998 false_alarms=0.0022 comm=21.3 MB

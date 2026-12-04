@@ -71,11 +71,33 @@ def orchestration(p3):
     fig.tight_layout(); fig.savefig(FIG_DIR / "orchestration.png", dpi=150); plt.close(fig)
 
 
+def robustness(p4):
+    labels = [("clean_mean", "No attack, FedAvg"), ("clean_median", "No attack, median"),
+              ("labelflip_mean", "Label flipping, FedAvg"), ("labelflip_median", "Label flipping, median"),
+              ("signflip_mean", "Sign flipping, FedAvg"), ("signflip_median", "Sign flipping, median")]
+    labels = [(k, n) for k, n in labels if k in p4]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=False)
+    y = range(len(labels))
+    for ax, key, title, scale, fmt in [(axes[0], "macro_f1", "Macro F1, 11 classes (higher is better)", 1, " {:.3f}"),
+                                       (axes[1], "false_alarm_rate", "False alarm rate, % (lower is better)", 100, " {:.2f}%")]:
+        vals = [p4[k]["final"][key] * scale for k, _ in labels]
+        ax.barh(list(y), vals, color=["#2f855a" if "median" in k else "#2b6cb0" for k, _ in labels])
+        for i, v in enumerate(vals):
+            ax.text(v, i, fmt.format(v), va="center", fontsize=7)
+        ax.set_xlim(0, max(vals) * 1.2); ax.set_title(title, fontsize=9); ax.grid(axis="x", alpha=.3)
+    axes[0].set_yticks(list(y)); axes[0].set_yticklabels([n for _, n in labels], fontsize=8); axes[0].invert_yaxis()
+    axes[1].set_yticks(list(y)); axes[1].set_yticklabels([]); axes[1].invert_yaxis()
+    fig.suptitle("2 malicious devices out of 9 (green: robust median aggregation)", fontsize=10)
+    fig.tight_layout(); fig.savefig(FIG_DIR / "robustness.png", dpi=150); plt.close(fig)
+
+
 def main():
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     fl_convergence(load("part1_federated"))
     compression(load("part2_compression"))
     orchestration(load("part3_orchestration"))
+    if (RESULTS_DIR / "part4_robustness.json").exists():
+        robustness(load("part4_robustness"))
     print("figures written to", FIG_DIR)
 
 

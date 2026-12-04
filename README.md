@@ -1,10 +1,11 @@
 # Federated intrusion detection on small IoT devices
 
-This project looks at three simple questions about AI on small industrial devices:
+This project looks at four simple questions about AI on small industrial devices:
 
 1. Can 9 IoT devices train one intrusion detector together, without sharing their raw network traffic?
 2. How small and fast can this model become, and what do we lose?
 3. When the detector shares one CPU core with other AI apps, how do we keep it on time?
+4. What happens if only some devices train each round, or if some devices are malicious?
 
 Everything runs on a normal laptop CPU, without a GPU.
 
@@ -117,6 +118,42 @@ What I learned:
   more than 98.7% of the time, even at 130% load.** Choosing which model runs is as useful as choosing
   when it runs.
 
+### 4. Client selection and malicious devices
+
+Same setting as part 1 (FedAvg, 30 rounds). Two experiments:
+
+* **Client selection:** only 5 of the 9 devices, picked at random, train in each round.
+* **Poisoning:** 2 of the 9 devices (Danmini doorbell and Ecobee thermostat) are malicious.
+  With *label flipping*, they label all their attack traffic as normal, to teach the shared model
+  to let attacks through. With *sign flipping*, they send the opposite of an honest update,
+  3 times larger. Each attack is tested with FedAvg (average of the updates) and with a robust
+  aggregation, the **coordinate median** (for each weight, the server keeps the median value).
+
+| Setting | Macro F1 | False alarms | Data sent |
+|---|---|---|---|
+| All 9 devices, FedAvg (reference) | 0.776 | 0.28% | 21.3 MB |
+| **5 of 9 devices per round** | 0.771 | 0.29% | **11.8 MB** |
+| All 9 devices, median | 0.787 | 0.21% | 21.3 MB |
+| Label flipping, FedAvg | 0.762 | 0.08% | 21.3 MB |
+| Label flipping, median | 0.765 | 0.14% | 21.3 MB |
+| Sign flipping, FedAvg | **0.122** | **89.4%** | 21.3 MB |
+| **Sign flipping, median** | **0.758** | **0.22%** | 21.3 MB |
+
+![Robustness](results/figures/robustness.png)
+
+What I learned:
+
+* **Training only 5 devices per round cuts the traffic by 44% for half a point of macro F1.**
+* **Two malicious devices are enough to break FedAvg.** With sign flipping, the shared model
+  becomes useless: macro F1 falls to 0.12 and 89% of normal traffic raises an alarm.
+* **The median blocks this attack.** With the same 2 attackers, the model keeps 0.758, close to the
+  0.776 without attack, and false alarms stay at 0.22%.
+* **Label flipping is a much weaker attack here.** The 7 honest devices outweigh the 2 attackers.
+  The model still misses more attacks (0.13% of attacks missed against 0.02%), and the median
+  brings this back to 0.02%.
+* Without any attack, the median even scored a bit higher than FedAvg (0.787 against 0.776). With
+  one seed only, I would not read too much into this.
+
 ## Real distributed version with Flower
 
 `src/flower_app.py` runs the same training as a real distributed system: one
@@ -144,11 +181,12 @@ pip install -r requirements.txt
 python scripts/prepare_nbaiot.py
 python -m src.run_experiments
 python -m src.exp_local_epochs
+python -m src.exp_robustness
 python -m src.make_figures
 ```
 
 The preparation script keeps a small sample (47 MB), so you can delete the zip after it. All the
-experiments take about 15 minutes on a laptop. On Linux, activate the environment with
+experiments take about 35 minutes on a laptop. On Linux, activate the environment with
 `source .venv/bin/activate` and install `libarchive-tools` to read the .rar files of the dataset.
 
 ## Files
@@ -158,7 +196,8 @@ src/config.py          settings (devices, classes, rounds)
 src/data.py            data loading and federated scaling
 src/model.py           the detection model
 src/train.py           local training and metrics
-src/federated.py       FedAvg and FedProx, plus the "alone" and "one server" baselines
+src/federated.py       FedAvg, FedProx, client selection, median aggregation, baselines
+src/exp_robustness.py  client selection and poisoning experiments
 src/compress.py        pruning, int8, size and latency
 src/orchestrator.py    model timing and scheduling simulator
 src/flower_app.py      real Flower version (1 server and 9 clients)
@@ -176,8 +215,8 @@ scripts/prepare_nbaiot.py  builds the small dataset from the UCI archive
   the method stays the same.
 * The anomaly model and the camera model are only used to measure time; they are not trained. The
   quality of the 64 px camera model (0.9) is an assumption.
-* All 9 devices take part in every round, and none of them is malicious. Testing attacks against the
-  training itself would be a good next step.
+* The attacks are simple and the attackers do not adapt to the defense. Stronger, adaptive attacks
+  and privacy attacks (what an update reveals about the data) are natural next steps.
 
 ## References
 
