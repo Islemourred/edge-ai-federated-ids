@@ -224,7 +224,6 @@ scripts/prepare_nbaiot.py  builds the small dataset from the UCI archive
 * Li et al., 2020: FedProx.
 * Kairouz et al., 2019: open problems in federated learning.
 * Meidan et al., 2018: the N-BaIoT dataset.
-* Aouedi, Piamrat, Muller and Singh, PFIA 2022: federated and semi supervised intrusion detection for IoT.
 * Projects that gave me ideas (no code copied): [fl-edge-ids](https://github.com/bhagwatSparsh/fl-edge-ids),
   [OptiFLIDS](https://github.com/SAIDAELOUARDI23/OptiFLIDS-) and the
   [ICDCS 2025 tutorial on federated learning and security](https://github.com/leolavaur/icdcs_2025).
